@@ -1,0 +1,176 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-a-character-selection-screen-with-two-steps-first-choose-a-striker-messi-or-ronaldo-then-choose-a-goalkeeper-courtois-or-manuel-neuer-each-option-must-be-displayed-as-a-stylized-card-with-an-illustrated-player-body-the-player-s-name-prominently-displayed-above-the-character-body-and-a-highlight-glow-effect-on-hover-selection-the-selected-characters-carry-through-to-the-game",
+      "featureTitle": "Create a character selection screen with two steps: first choose a striker (Messi or Ronaldo), then choose a goalkeeper (Courtois or Manuel Neuer). Each option must be displayed as a stylized card with an illustrated player body, the player's name prominently displayed above the character body, and a highlight/glow effect on hover/selection. The selected characters carry through to the game.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/CharacterSelection.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-a-3d-penalty-shootout-game-scene-using-three-js-react-three-fiber-the-scene-must-include-a-realistic-football-pitch-with-goal-a-rendered-3d-style-player-body-for-the-selected-striker-with-the-player-s-name-e-g-messi-or-ronaldo-written-above-the-body-a-realistic-animated-goalkeeper-body-with-the-selected-goalkeeper-s-name-above-it-and-a-crowd-audience-filling-the-stadium-stands-visually-the-scene-should-feel-immersive-and-stadium-like",
+      "featureTitle": "Build a 3D penalty shootout game scene using Three.js / React Three Fiber. The scene must include: a realistic football pitch with goal, a rendered 3D-style player body for the selected striker with the player's name (e.g., 'MESSI' or 'RONALDO') written above the body, a realistic animated goalkeeper body with the selected goalkeeper's name above it, and a crowd/audience filling the stadium stands visually. The scene should feel immersive and stadium-like.",
+      "files": [
+        "frontend/src/components/GameScene.tsx",
+        "frontend/src/components/PitchEnvironment.tsx",
+        "frontend/src/components/PlayerBody.tsx",
+        "frontend/src/components/StadiumCrowd.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-the-shooting-mechanic-inspired-by-penalty-shooters-2-when-the-player-holds-down-the-mouse-button-or-touch-a-directional-power-arrow-oscillates-up-and-down-in-speed-direction-releasing-the-button-fires-the-shot-the-longer-the-hold-and-the-position-of-the-arrow-at-release-determine-the-shot-power-and-direction-a-visual-arrow-indicator-must-be-clearly-shown-during-the-hold-phase",
+      "featureTitle": "Implement the shooting mechanic inspired by Penalty Shooters 2: when the player holds down the mouse button (or touch), a directional power arrow oscillates up and down in speed/direction. Releasing the button fires the shot. The longer the hold and the position of the arrow at release determine the shot power and direction. A visual arrow indicator must be clearly shown during the hold phase.",
+      "files": [
+        "frontend/src/components/ShootingMechanic.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-alternating-shoot-save-gameplay-each-level-consists-of-10-rounds-in-each-round-the-player-first-takes-a-shot-as-the-striker-then-the-opponent-striker-takes-a-shot-and-the-player-acts-as-goalkeeper-clicking-timing-to-dive-and-save-this-alternates-for-5-cycles-shoot-save-shoot-save-10-rounds-total-goalkeeper-saving-is-done-by-clicking-the-direction-to-dive-when-the-opponent-shoots-animate-the-player-body-shooting-and-the-goalkeeper-body-diving-saving-for-each-action",
+      "featureTitle": "Implement alternating shoot/save gameplay: each level consists of 10 rounds. In each round, the player first takes a shot (as the striker) then the opponent striker takes a shot (and the player acts as goalkeeper, clicking/timing to dive and save). This alternates for 5 cycles (shoot → save → shoot → save → ... = 10 rounds total). Goalkeeper saving is done by clicking the direction to dive when the opponent shoots. Animate the player body shooting and the goalkeeper body diving/saving for each action.",
+      "files": [
+        "frontend/src/components/GameplayController.tsx",
+        "frontend/src/components/GoalkeeperControls.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-a-progressive-level-system-with-a-very-large-number-of-levels-minimum-500-levels-scaling-in-difficulty-each-level-increases-difficulty-opponent-ai-goalkeeper-gets-faster-reaction-times-and-ai-striker-shoots-to-harder-positions-display-the-current-level-number-prominently-completing-a-level-unlocks-the-next-track-the-highest-level-reached-per-session",
+      "featureTitle": "Implement a progressive level system with a very large number of levels (minimum 500 levels, scaling in difficulty). Each level increases difficulty: opponent AI goalkeeper gets faster reaction times and AI striker shoots to harder positions. Display the current level number prominently. Completing a level unlocks the next. Track the highest level reached per session.",
+      "files": [
+        "frontend/src/components/LevelComplete.tsx",
+        "frontend/src/components/LevelDisplay.tsx",
+        "frontend/src/utils/difficultyScaling.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-sound-effects-throughout-the-game-crowd-cheering-when-a-goal-is-scored-crowd-groaning-on-a-miss-or-save-a-realistic-ball-kick-sound-on-each-shot-goalkeeper-dive-sound-a-stadium-ambient-crowd-noise-loop-during-gameplay-and-a-celebration-sound-on-level-completion",
+      "featureTitle": "Add sound effects throughout the game: crowd cheering when a goal is scored, crowd groaning on a miss or save, a realistic ball-kick sound on each shot, goalkeeper dive sound, a stadium ambient crowd noise loop during gameplay, and a celebration sound on level completion.",
+      "files": [
+        "frontend/src/hooks/useSoundEffects.ts",
+        "frontend/src/utils/soundEffects.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-a-global-leaderboard-stored-on-the-backend-each-leaderboard-entry-stores-player-nickname-selected-striker-name-selected-goalkeeper-name-highest-level-reached-and-total-goals-scored-across-all-levels-display-a-leaderboard-screen-showing-the-top-20-players-worldwide-after-each-game-session-prompt-the-player-to-submit-their-score-with-a-nickname",
+      "featureTitle": "Implement a global leaderboard stored on the backend. Each leaderboard entry stores: player nickname, selected striker name, selected goalkeeper name, highest level reached, and total goals scored across all levels. Display a leaderboard screen showing the top 20 players worldwide. After each game session, prompt the player to submit their score with a nickname.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/Leaderboard.tsx",
+        "frontend/src/components/ScoreSubmission.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-design-and-apply-a-cohesive-visual-theme-a-premium-dark-stadium-aesthetic-with-bright-green-pitch-floodlights-vivid-player-kit-colors-messi-in-argentina-light-blue-white-ronaldo-in-portugal-red-courtois-in-yellow-orange-keeper-kit-neuer-in-red-black-keeper-kit-use-bold-high-contrast-ui-typography-reminiscent-of-sports-broadcast-graphics-apply-this-consistently-across-selection-screens-gameplay-hud-and-leaderboard",
+      "featureTitle": "Design and apply a cohesive visual theme: a premium dark stadium aesthetic with bright green pitch, floodlights, vivid player kit colors (Messi in Argentina light blue/white, Ronaldo in Portugal red, Courtois in yellow/orange keeper kit, Neuer in red/black keeper kit). Use bold, high-contrast UI typography reminiscent of sports broadcast graphics. Apply this consistently across selection screens, gameplay HUD, and leaderboard.",
+      "files": [
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-8"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

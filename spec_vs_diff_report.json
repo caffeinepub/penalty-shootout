@@ -1,0 +1,98 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-24T14:40:47.457Z",
+  "summary": "The diff implements most of the requested requirements with solid coverage across frontend and backend. The backend leaderboard is properly implemented in Motoko. Frontend includes character selection, 3D game scene with React Three Fiber/Three.js, shooting mechanic with oscillating arrow, alternating shoot/save gameplay, level system, sound effects via Web Audio API hooks, leaderboard screen, score submission, and consistent dark stadium theme. A few specific acceptance criteria have gaps worth noting.",
+  "missing_requirements": [
+    {
+      "id": "REQ-2",
+      "requirement": "The selected striker's 3D body is visible with the player name label floating above it using illustrated player images",
+      "reason": "PlayerBody.tsx renders a procedural 3D body using geometric primitives colored by kit rather than using the illustrated player images (messi-body.dim_300x500.png etc.). The 3D scene uses geometric shapes, not the actual illustrated bodies from the required images.",
+      "evidence": [
+        "frontend/src/components/PlayerBody.tsx",
+        "frontend/src/components/GameScene.tsx"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "requirement": "At least 500 progressive levels are available with increasing difficulty",
+      "reason": "The diff references getDifficulty from '../utils/difficultyScaling' but the difficultyScaling utility file is not included in the diff (listed as omitted). It cannot be confirmed that 500+ levels are explicitly supported or that difficulty scaling covers all 500 levels.",
+      "evidence": [
+        "frontend/src/components/GameplayController.tsx"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "requirement": "A crowd ambient loop plays during gameplay",
+      "reason": "useSoundEffects exposes startCrowdAmbient/stopCrowdAmbient but the soundEffects utility implementation file is omitted from the diff. It cannot be confirmed the ambient loop is actually started/stopped correctly in GameplayController or that the Web Audio API implementation is complete.",
+      "evidence": [
+        "frontend/src/hooks/useSoundEffects.ts",
+        "frontend/src/components/GameplayController.tsx"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "User profile system with getCallerUserProfile, getUserProfile, and saveCallerUserProfile functions in the backend",
+      "reason": "The build request only requested a leaderboard stored in the backend actor. A full user profile system with Principal-based profile storage was not requested.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "description": "AccessControl and MixinAuthorization with permission checks on backend operations",
+      "reason": "The build request explicitly states no Internet Identity or wallet authentication for leaderboard submission as a non-goal, yet the backend includes AccessControl with user/admin permission checks.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "description": "Player statistics display (speed, power, accuracy, reflexes, reach, positioning) on character selection cards",
+      "reason": "The build request only required illustrated player bodies, player names, and hover/glow effects on selection cards. Detailed player stat bars were not requested.",
+      "evidence": [
+        "frontend/src/components/CharacterSelection.tsx"
+      ]
+    },
+    {
+      "description": "Horizontal arrow oscillation in addition to vertical oscillation in the shooting mechanic",
+      "reason": "REQ-3 specifies the arrow oscillates up and down vertically. The implementation adds a second horizontal oscillation axis which was not part of the specification.",
+      "evidence": [
+        "frontend/src/components/ShootingMechanic.tsx"
+      ]
+    }
+  ],
+  "confidence": 0.72,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/CharacterSelection.tsx",
+    "frontend/src/components/FootballBall.tsx",
+    "frontend/src/components/GameScene.tsx",
+    "frontend/src/components/GameplayController.tsx",
+    "frontend/src/components/GoalkeeperControls.tsx",
+    "frontend/src/components/Leaderboard.tsx",
+    "frontend/src/components/LevelComplete.tsx",
+    "frontend/src/components/LevelDisplay.tsx",
+    "frontend/src/components/MainMenu.tsx",
+    "frontend/src/components/PitchEnvironment.tsx",
+    "frontend/src/components/PlayerBody.tsx",
+    "frontend/src/components/ScoreSubmission.tsx",
+    "frontend/src/components/ShootingMechanic.tsx",
+    "frontend/src/components/StadiumCrowd.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/hooks/useSoundEffects.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/src/utils/difficultyScaling.ts",
+    "frontend/src/utils/soundEffects.ts",
+    "frontend/src/utils/urlParams.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

@@ -1,0 +1,4 @@
+{
+  "frontend/src/components/CharacterSelection.tsx": "Two-step character selection screen (striker then goalkeeper) with player cards showing images, names, stats, and kit colors. Fixed by adding a `PlayerStat` interface and casting `val` to `number` when rendering stats to resolve the `unknown` type error from `Object.entries`.",
+  "frontend/src/components/StadiumCrowd.tsx": "3D stadium crowd scene component with backdrop planes, floodlight towers, and procedurally generated colored crowd dots. Fixed by explicitly typing the `dots` array as `JSX.Element[]` to resolve the `never[]` inference error."
+}

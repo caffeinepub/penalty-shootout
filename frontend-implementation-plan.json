@@ -1,0 +1,230 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Penalty Shootout Football Game with 3D Visuals and Global Leaderboard",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Create a two-step character selection screen (striker then goalkeeper) with illustrated player cards showing names above bodies and hover/selection effects",
+      "acceptanceCriteria": [
+        "A striker selection screen shows two cards: Messi and Ronaldo with illustrated bodies and names above",
+        "A goalkeeper selection screen shows two cards: Courtois and Manuel Neuer with illustrated bodies and names above",
+        "Selected characters are remembered and passed to the gameplay screen",
+        "Cards have hover and selection highlight effects"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/CharacterSelection.tsx",
+          "operation": "create",
+          "description": "Create a two-step character selection component with striker selection (Messi/Ronaldo) and goalkeeper selection (Courtois/Neuer). Use generated images from frontend/public/assets/generated/messi-body.dim_300x500.png, frontend/public/assets/generated/ronaldo-body.dim_300x500.png, frontend/public/assets/generated/courtois-body.dim_300x500.png, and frontend/public/assets/generated/neuer-body.dim_300x500.png as static assets. Display player names prominently above each illustrated body. Implement hover glow and selection highlight effects. Store selected characters in state to pass to gameplay."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for CharacterSelection component and wire navigation flow from character selection to gameplay screen, passing selected striker and goalkeeper as route state or context."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Build a 3D penalty shootout game scene using Three.js/React Three Fiber with pitch, goal, 3D player bodies with name labels, animated goalkeeper, and stadium crowd",
+      "acceptanceCriteria": [
+        "The game renders a 3D football pitch with a goal",
+        "The selected striker's 3D body is visible with the player name label floating above it",
+        "The selected goalkeeper's 3D body animates in the goal with name label above",
+        "A stadium crowd is visible in the background stands",
+        "The scene has stadium lighting and realistic textures"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/GameScene.tsx",
+          "operation": "create",
+          "description": "Create a 3D game scene using React Three Fiber with a football pitch (using frontend/public/assets/generated/pitch-bg.dim_1920x1080.png as texture or background), goal structure, stadium lighting, and floodlight effects. Render 3D-style striker body based on selected character with floating text label above showing player name (MESSI/RONALDO). Render animated 3D goalkeeper body with name label (COURTOIS/NEUER) above. Add stadium crowd using frontend/public/assets/generated/crowd-bg.dim_1920x600.png as background panorama. Implement camera positioning for immersive stadium perspective."
+        },
+        {
+          "path": "frontend/src/components/PitchEnvironment.tsx",
+          "operation": "create",
+          "description": "Create a Three.js environment component with vivid green pitch plane, white markings, goal mesh, nets, and penalty spot. Add ambient and directional lights to simulate stadium floodlights. Reference frontend/public/assets/generated/pitch-bg.dim_1920x1080.png for pitch texture guidance."
+        },
+        {
+          "path": "frontend/src/components/PlayerBody.tsx",
+          "operation": "create",
+          "description": "Create a reusable 3D player body component using Three.js geometries or textured planes. Accept props for player type (striker/goalkeeper), player name, and kit colors. Render floating HTML text label above the 3D body showing the player's name. Support animation states for shooting and diving."
+        },
+        {
+          "path": "frontend/src/components/StadiumCrowd.tsx",
+          "operation": "create",
+          "description": "Create a stadium crowd background component using frontend/public/assets/generated/crowd-bg.dim_1920x600.png as a curved panoramic backdrop behind the goal. Position to fill stadium stands visually and create immersive stadium atmosphere."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Implement Penalty Shooters 2 style shooting mechanic with oscillating power arrow on mouse hold and shot fired on release",
+      "acceptanceCriteria": [
+        "Holding the mouse/touch button causes an animated arrow to oscillate vertically",
+        "Releasing fires the penalty with power and direction determined by hold duration and arrow position",
+        "A visual power/direction indicator arrow is shown during the hold phase",
+        "Short taps produce weak/central shots; timed releases produce powerful directed shots"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/ShootingMechanic.tsx",
+          "operation": "create",
+          "description": "Create shooting mechanic component with oscillating arrow indicator. On mousedown/touchstart, start arrow oscillation animation (vertical movement with varying speed). Track hold duration and arrow position. On mouseup/touchend, calculate shot power and direction based on hold time and arrow position at release. Fire shot event with calculated parameters. Display visual arrow indicator during hold phase using canvas or SVG."
+        },
+        {
+          "path": "frontend/src/hooks/useShootingMechanic.ts",
+          "operation": "create",
+          "description": "Create custom hook to manage shooting state: arrow oscillation animation frame, hold duration tracking, power/direction calculation, and shot firing logic. Return state and handlers for mouse/touch events."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Implement alternating shoot/save gameplay with 10 rounds per level (5 player shots + 5 opponent shots), including goalkeeper dive mechanics and body animations",
+      "acceptanceCriteria": [
+        "Each level has exactly 10 rounds: 5 player shots and 5 opponent shots alternating",
+        "Player shooting uses the hold-and-release arrow mechanic",
+        "Player saving uses a directional input to dive left, center, or right",
+        "Striker body animation plays on each shot",
+        "Goalkeeper body dive animation plays on each save attempt",
+        "Score (goals scored / goals conceded) is tracked and displayed during the level"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/GameplayController.tsx",
+          "operation": "create",
+          "description": "Create gameplay controller managing 10-round alternating shoot/save cycle. Track round number (1-10), current phase (player shooting / opponent shooting), score (goals scored, goals conceded). On odd rounds, enable player shooting mechanic. On even rounds, enable player goalkeeper controls (click left/center/right to dive). Trigger striker and goalkeeper body animations. Display round number and score HUD. Handle level completion after round 10."
+        },
+        {
+          "path": "frontend/src/components/GoalkeeperControls.tsx",
+          "operation": "create",
+          "description": "Create goalkeeper save controls showing three clickable zones (left, center, right) overlaid on goal area during opponent shot phase. On click, trigger goalkeeper dive animation in selected direction. Compare with opponent shot direction to determine save success."
+        },
+        {
+          "path": "frontend/src/hooks/useGameState.ts",
+          "operation": "create",
+          "description": "Create custom hook managing game state: current level, round number, phase (shooting/saving), player score, opponent score, highest level reached. Provide methods to advance rounds, update scores, complete level, and reset state."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Implement progressive level system with minimum 500 levels scaling in difficulty with AI improvements per level",
+      "acceptanceCriteria": [
+        "At least 500 progressive levels are available with increasing difficulty",
+        "Current level number is displayed on the gameplay screen",
+        "Completing a level transitions to the next level",
+        "Difficulty (AI speed, shot accuracy) scales with level number",
+        "The highest level reached is tracked"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/utils/difficultyScaling.ts",
+          "operation": "create",
+          "description": "Create difficulty scaling utility supporting 500+ levels. Export functions to calculate AI goalkeeper reaction time and AI striker shot accuracy based on level number. Implement progressive difficulty curve (e.g., exponential or logarithmic scaling). Return difficulty parameters for each level."
+        },
+        {
+          "path": "frontend/src/components/LevelDisplay.tsx",
+          "operation": "create",
+          "description": "Create level display HUD component showing current level number prominently during gameplay. Use bold sports-broadcast typography. Position in top corner or center-top of screen."
+        },
+        {
+          "path": "frontend/src/components/LevelComplete.tsx",
+          "operation": "create",
+          "description": "Create level completion screen showing level number completed, goals scored, and 'Next Level' button. Update highest level reached in session state. Trigger celebration sound. On 'Next Level', increment level and restart gameplay."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Add realistic sound effects throughout the game using Web Audio API or HTML5 Audio with royalty-free/generated tones",
+      "acceptanceCriteria": [
+        "A crowd ambient loop plays during gameplay",
+        "A kick sound plays when a shot is taken",
+        "A cheer sound plays when a goal is scored",
+        "A groan/miss sound plays when the ball is saved or misses",
+        "A dive/save sound plays when the goalkeeper dives",
+        "A level-complete celebration sound plays on level completion"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/utils/soundEffects.ts",
+          "operation": "create",
+          "description": "Create sound effects manager using Web Audio API or HTML5 Audio. Generate or synthesize royalty-free tones for: crowd ambient loop, ball kick, crowd cheer, crowd groan, goalkeeper dive, and celebration. Export functions to play each sound: playCrowdAmbient(), playKick(), playCheer(), playGroan(), playDive(), playCelebration(). Manage audio context and playback state."
+        },
+        {
+          "path": "frontend/src/hooks/useSoundEffects.ts",
+          "operation": "create",
+          "description": "Create custom hook wrapping soundEffects utility. Return methods to trigger each sound effect. Handle audio context initialization and cleanup. Provide mute/unmute toggle if needed."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Implement global leaderboard with backend storage and frontend display of top 20 players, including post-session nickname submission prompt",
+      "acceptanceCriteria": [
+        "Backend stores leaderboard entries with: nickname, striker, goalkeeper, highest level, total goals",
+        "A leaderboard screen displays the top 20 global entries sorted by highest level then goals scored",
+        "After a session ends, the player is prompted to enter a nickname and submit their score",
+        "Submitted scores appear on the leaderboard",
+        "Leaderboard is accessible from the main menu"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/Leaderboard.tsx",
+          "operation": "create",
+          "description": "Create leaderboard screen component fetching and displaying top 20 entries from backend using getTopLeaderboardEntries(). Show columns: rank, nickname, striker name, goalkeeper name, highest level, total goals. Sort by level descending, then goals descending. Use dark stadium theme with bold typography."
+        },
+        {
+          "path": "frontend/src/hooks/useLeaderboard.ts",
+          "operation": "create",
+          "description": "Create custom hook using React Query to fetch leaderboard entries from backend.getTopLeaderboardEntries(). Return data, loading state, and error state. Cache results."
+        },
+        {
+          "path": "frontend/src/components/ScoreSubmission.tsx",
+          "operation": "create",
+          "description": "Create score submission modal/screen prompting player to enter nickname after session ends. Display session stats: striker, goalkeeper, highest level reached, total goals scored. On submit, call backend.addScore() with LeaderBoardEntry. Show success confirmation and navigate to leaderboard."
+        },
+        {
+          "path": "frontend/src/hooks/useSubmitScore.ts",
+          "operation": "create",
+          "description": "Create custom hook using React Query mutation to submit score to backend.addScore(). Accept LeaderBoardEntry parameter. Return mutation function, loading state, and error state. Invalidate leaderboard query on success."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for Leaderboard component and wire navigation from main menu and score submission screen to leaderboard. Ensure leaderboard is accessible from main menu."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Design and apply cohesive dark stadium theme with bright green pitch, floodlights, vivid player kit colors, and bold sports-broadcast UI typography across all screens",
+      "acceptanceCriteria": [
+        "Dark stadium background theme is consistent across all screens",
+        "Player body illustrations use kit colors matching each player's national team/typical kit",
+        "UI typography is bold and sports-broadcast styled",
+        "The selection, gameplay, and leaderboard screens share a consistent visual language"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Apply dark stadium aesthetic theme globally: dark background colors (near-black or dark blue-gray), bright green accent for pitch elements, high-contrast white or bright text. Define CSS custom properties for theme colors: --stadium-dark, --pitch-green, --floodlight-glow, --kit-messi (light blue/white), --kit-ronaldo (red), --kit-courtois (yellow/orange), --kit-neuer (red/black). Set bold sans-serif font family for sports-broadcast typography (e.g., 'Inter', 'Roboto Condensed', or similar). Apply to body and headings."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend Tailwind config to include custom theme colors matching dark stadium aesthetic: stadium-dark, pitch-green, floodlight-glow, kit colors for each player. Add bold font weights and condensed font family for sports-broadcast style typography. Configure to support high-contrast UI elements."
+        },
+        {
+          "path": "frontend/src/components/Layout.tsx",
+          "operation": "create",
+          "description": "Create layout wrapper component applying dark stadium background and consistent spacing/structure to all screens (selection, gameplay, leaderboard). Include optional header/footer slots. Apply global theme styles."
+        }
+      ]
+    }
+  ]
+}

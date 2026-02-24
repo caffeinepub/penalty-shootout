@@ -1,0 +1,197 @@
+{
+  "kind": "build_request",
+  "title": "Penalty Shootout Football Game with 3D Visuals and Global Leaderboard",
+  "projectName": "Penalty Shooters",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a character selection screen with two steps: first choose a striker (Messi or Ronaldo), then choose a goalkeeper (Courtois or Manuel Neuer). Each option must be displayed as a stylized card with an illustrated player body, the player's name prominently displayed above the character body, and a highlight/glow effect on hover/selection. The selected characters carry through to the game.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "players first pick their striker (Messi or Ronaldo), then choose their goalkeeper (courtois or Manuel Neuer)",
+          "MAKE THE CHOOSING OPTION CARD SHOW MESSI AND RONALDO"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A striker selection screen shows two cards: Messi and Ronaldo with illustrated bodies and names above",
+        "A goalkeeper selection screen shows two cards: Courtois and Manuel Neuer with illustrated bodies and names above",
+        "Selected characters are remembered and passed to the gameplay screen",
+        "Cards have hover and selection highlight effects"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Build a 3D penalty shootout game scene using Three.js / React Three Fiber. The scene must include: a realistic football pitch with goal, a rendered 3D-style player body for the selected striker with the player's name (e.g., 'MESSI' or 'RONALDO') written above the body, a realistic animated goalkeeper body with the selected goalkeeper's name above it, and a crowd/audience filling the stadium stands visually. The scene should feel immersive and stadium-like.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "slick 3D visuals",
+          "WHEN SHOOTING SHOW MESSSI RONALDO BODY",
+          "WRITE MESSI AND ROANLDO WRITTEN ON THE TOP OF BODY",
+          "ADD AUDIENCE",
+          "MAKE THE GOALKEEPER REAL"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The game renders a 3D football pitch with a goal",
+        "The selected striker's 3D body is visible with the player name label floating above it",
+        "The selected goalkeeper's 3D body animates in the goal with name label above",
+        "A stadium crowd is visible in the background stands",
+        "The scene has stadium lighting and realistic textures"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Implement the shooting mechanic inspired by Penalty Shooters 2: when the player holds down the mouse button (or touch), a directional power arrow oscillates up and down in speed/direction. Releasing the button fires the shot. The longer the hold and the position of the arrow at release determine the shot power and direction. A visual arrow indicator must be clearly shown during the hold phase.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "while shooting clicking it for a long time will make the shooting arrow go up and down",
+          "MAKE THE SHOOTING MECHANIC LIKE IT",
+          "ADD THE SHOOTING TYPE LIKE PENALTY SHOOTERS 2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Holding the mouse/touch button causes an animated arrow to oscillate vertically",
+        "Releasing fires the penalty with power and direction determined by hold duration and arrow position",
+        "A visual power/direction indicator arrow is shown during the hold phase",
+        "Short taps produce weak/central shots; timed releases produce powerful directed shots"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Implement alternating shoot/save gameplay: each level consists of 10 rounds. In each round, the player first takes a shot (as the striker) then the opponent striker takes a shot (and the player acts as goalkeeper, clicking/timing to dive and save). This alternates for 5 cycles (shoot → save → shoot → save → ... = 10 rounds total). Goalkeeper saving is done by clicking the direction to dive when the opponent shoots. Animate the player body shooting and the goalkeeper body diving/saving for each action.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "1 SHOOTS THEN 1 SAVES THEN 1 SHOOTS THEN 1 SAVES LIKE THIS 10 TIMES A LEVEL"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Each level has exactly 10 rounds: 5 player shots and 5 opponent shots alternating",
+        "Player shooting uses the hold-and-release arrow mechanic",
+        "Player saving uses a directional input to dive left, center, or right",
+        "Striker body animation plays on each shot",
+        "Goalkeeper body dive animation plays on each save attempt",
+        "Score (goals scored / goals conceded) is tracked and displayed during the level"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Implement a progressive level system with a very large number of levels (minimum 500 levels, scaling in difficulty). Each level increases difficulty: opponent AI goalkeeper gets faster reaction times and AI striker shoots to harder positions. Display the current level number prominently. Completing a level unlocks the next. Track the highest level reached per session.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "ADD 594903593 LEVELS",
+          "10 TIMES A LEVEL"
+        ]
+      },
+      "acceptanceCriteria": [
+        "At least 500 progressive levels are available with increasing difficulty",
+        "Current level number is displayed on the gameplay screen",
+        "Completing a level transitions to the next level",
+        "Difficulty (AI speed, shot accuracy) scales with level number",
+        "The highest level reached is tracked"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Add sound effects throughout the game: crowd cheering when a goal is scored, crowd groaning on a miss or save, a realistic ball-kick sound on each shot, goalkeeper dive sound, a stadium ambient crowd noise loop during gameplay, and a celebration sound on level completion.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "ADD SOUND AND MAKE IT REALISTIC",
+          "ADD AUDIENCE"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A crowd ambient loop plays during gameplay",
+        "A kick sound plays when a shot is taken",
+        "A cheer sound plays when a goal is scored",
+        "A groan/miss sound plays when the ball is saved or misses",
+        "A dive/save sound plays when the goalkeeper dives",
+        "A level-complete celebration sound plays on level completion"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Implement a global leaderboard stored on the backend. Each leaderboard entry stores: player nickname, selected striker name, selected goalkeeper name, highest level reached, and total goals scored across all levels. Display a leaderboard screen showing the top 20 players worldwide. After each game session, prompt the player to submit their score with a nickname.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "a global leaderboard to compete worldwide"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend stores leaderboard entries with: nickname, striker, goalkeeper, highest level, total goals",
+        "A leaderboard screen displays the top 20 global entries sorted by highest level then goals scored",
+        "After a session ends, the player is prompted to enter a nickname and submit their score",
+        "Submitted scores appear on the leaderboard",
+        "Leaderboard is accessible from the main menu"
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Design and apply a cohesive visual theme: a premium dark stadium aesthetic with bright green pitch, floodlights, vivid player kit colors (Messi in Argentina light blue/white, Ronaldo in Portugal red, Courtois in yellow/orange keeper kit, Neuer in red/black keeper kit). Use bold, high-contrast UI typography reminiscent of sports broadcast graphics. Apply this consistently across selection screens, gameplay HUD, and leaderboard.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Dark stadium background theme is consistent across all screens",
+        "Player body illustrations use kit colors matching each player's national team/typical kit",
+        "UI typography is bold and sports-broadcast styled",
+        "The selection, gameplay, and leaderboard screens share a consistent visual language"
+      ]
+    }
+  ],
+  "constraints": [
+    "All game logic and leaderboard data must be stored in the single Motoko backend actor",
+    "No external APIs or third-party services for player data or assets",
+    "Sound effects must use Web Audio API or HTML5 Audio with royalty-free/generated tones; no licensed audio files",
+    "Do not edit any files listed in frontend.immutablePaths"
+  ],
+  "nonGoals": [
+    "Real player likeness photography or licensed imagery",
+    "Multiplayer real-time play between two live users",
+    "Internet Identity / wallet authentication for leaderboard submission",
+    "Mobile app build (React web only)",
+    "More than one game mode (e.g., no free kick or cup tournament modes)"
+  ],
+  "imageRequirements": {
+    "required": [
+      "Illustrated full-body football player in Argentina light-blue and white striped kit, number 10, viewed from front, clean cartoon-realistic style, name label space above head (messi-body.dim_300x500.png)",
+      "Illustrated full-body football player in Portugal red kit, number 7, viewed from front, clean cartoon-realistic style, name label space above head (ronaldo-body.dim_300x500.png)",
+      "Illustrated full-body goalkeeper in bright yellow-orange gloves and kit, viewed from front, ready stance, clean cartoon-realistic style (courtois-body.dim_300x500.png)",
+      "Illustrated full-body goalkeeper in red and black kit with gloves, viewed from front, ready stance, clean cartoon-realistic style (neuer-body.dim_300x500.png)",
+      "Stadium crowd panorama background, packed stadium stands with colorful fans under floodlights, night setting (crowd-bg.dim_1920x600.png)",
+      "Football pitch top-down to perspective view with goal and penalty spot, vivid green grass with white markings (pitch-bg.dim_1920x1080.png)"
+    ],
+    "edits": []
+  }
+}

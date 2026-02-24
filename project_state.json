@@ -1,0 +1,127 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "3D penalty shootout football game where players pick a striker (Messi or Ronaldo) and goalkeeper (Courtois or Manuel Neuer), then compete in an interactive penalty shootout. Features realistic 3D visuals, animated player bodies with name labels, a power/direction mechanic (hold to charge shooting arrow), alternating shoot/save rounds (10 per level), many progressive levels, global leaderboard, crowd/audience, and sound effects inspired by Penalty Shooters 2.",
+  "architectural_notes": [
+    "3D game using Three.js or similar WebGL renderer for realistic visuals",
+    "Hold-to-shoot mechanic: clicking and holding moves a directional arrow, release to shoot",
+    "Game loop: player shoots → AI goalkeeper saves/misses → AI shoots → player goalkeeper saves/misses → repeat 10 rounds per level"
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Illustrated full-body football player in Argentina light-blue and white striped kit, number 10, viewed from front, clean cartoon-realistic style, name label space above head (messi-body.dim_300x500.png)\n- Illustrated full-body football player in Portugal red kit, number 7, viewed from front, clean cartoon-realistic style, name label space above head (ronaldo-body.dim_300x500.png)\n- Illustrated full-body goalkeeper in bright yellow-orange gloves and kit, viewed from front, ready stance, clean cartoon-realistic style (courtois-body.dim_300x500.png)\n- Illustrated full-body goalkeeper in red and black kit with gloves, viewed from front, ready stance, clean cartoon-realistic style (neuer-body.dim_300x500.png)\n- Stadium crowd panorama background, packed stadium stands with colorful fans under floodlights, night setting (crowd-bg.dim_1920x600.png)\n- Football pitch top-down to perspective view with goal and penalty spot, vivid green grass with white markings (pitch-bg.dim_1920x1080.png)",
+  "existing_features": [
+    {
+      "id": "feature-create-a-character-selection-screen-with-two-steps-first-choose-a-striker-messi-or-ronaldo-then-choose-a-goalkeeper-courtois-or-manuel-neuer-each-option-must-be-displayed-as-a-stylized-card-with-an-illustrated-player-body-the-player-s-name-prominently-displayed-above-the-character-body-and-a-highlight-glow-effect-on-hover-selection-the-selected-characters-carry-through-to-the-game",
+      "title": "Create a character selection screen with two steps: first choose a striker (Messi or Ronaldo), then choose a goalkeeper (Courtois or Manuel Neuer). Each option must be displayed as a stylized card with an illustrated player body, the player's name prominently displayed above the character body, and a highlight/glow effect on hover/selection. The selected characters carry through to the game.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-3d-penalty-shootout-game-scene-using-three-js-react-three-fiber-the-scene-must-include-a-realistic-football-pitch-with-goal-a-rendered-3d-style-player-body-for-the-selected-striker-with-the-player-s-name-e-g-messi-or-ronaldo-written-above-the-body-a-realistic-animated-goalkeeper-body-with-the-selected-goalkeeper-s-name-above-it-and-a-crowd-audience-filling-the-stadium-stands-visually-the-scene-should-feel-immersive-and-stadium-like",
+      "title": "Build a 3D penalty shootout game scene using Three.js / React Three Fiber. The scene must include: a realistic football pitch with goal, a rendered 3D-style player body for the selected striker with the player's name (e.g., 'MESSI' or 'RONALDO') written above the body, a realistic animated goalkeeper body with the selected goalkeeper's name above it, and a crowd/audience filling the stadium stands visually. The scene should feel immersive and stadium-like.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-the-shooting-mechanic-inspired-by-penalty-shooters-2-when-the-player-holds-down-the-mouse-button-or-touch-a-directional-power-arrow-oscillates-up-and-down-in-speed-direction-releasing-the-button-fires-the-shot-the-longer-the-hold-and-the-position-of-the-arrow-at-release-determine-the-shot-power-and-direction-a-visual-arrow-indicator-must-be-clearly-shown-during-the-hold-phase",
+      "title": "Implement the shooting mechanic inspired by Penalty Shooters 2: when the player holds down the mouse button (or touch), a directional power arrow oscillates up and down in speed/direction. Releasing the button fires the shot. The longer the hold and the position of the arrow at release determine the shot power and direction. A visual arrow indicator must be clearly shown during the hold phase.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-alternating-shoot-save-gameplay-each-level-consists-of-10-rounds-in-each-round-the-player-first-takes-a-shot-as-the-striker-then-the-opponent-striker-takes-a-shot-and-the-player-acts-as-goalkeeper-clicking-timing-to-dive-and-save-this-alternates-for-5-cycles-shoot-save-shoot-save-10-rounds-total-goalkeeper-saving-is-done-by-clicking-the-direction-to-dive-when-the-opponent-shoots-animate-the-player-body-shooting-and-the-goalkeeper-body-diving-saving-for-each-action",
+      "title": "Implement alternating shoot/save gameplay: each level consists of 10 rounds. In each round, the player first takes a shot (as the striker) then the opponent striker takes a shot (and the player acts as goalkeeper, clicking/timing to dive and save). This alternates for 5 cycles (shoot → save → shoot → save → ... = 10 rounds total). Goalkeeper saving is done by clicking the direction to dive when the opponent shoots. Animate the player body shooting and the goalkeeper body diving/saving for each action.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-progressive-level-system-with-a-very-large-number-of-levels-minimum-500-levels-scaling-in-difficulty-each-level-increases-difficulty-opponent-ai-goalkeeper-gets-faster-reaction-times-and-ai-striker-shoots-to-harder-positions-display-the-current-level-number-prominently-completing-a-level-unlocks-the-next-track-the-highest-level-reached-per-session",
+      "title": "Implement a progressive level system with a very large number of levels (minimum 500 levels, scaling in difficulty). Each level increases difficulty: opponent AI goalkeeper gets faster reaction times and AI striker shoots to harder positions. Display the current level number prominently. Completing a level unlocks the next. Track the highest level reached per session.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-sound-effects-throughout-the-game-crowd-cheering-when-a-goal-is-scored-crowd-groaning-on-a-miss-or-save-a-realistic-ball-kick-sound-on-each-shot-goalkeeper-dive-sound-a-stadium-ambient-crowd-noise-loop-during-gameplay-and-a-celebration-sound-on-level-completion",
+      "title": "Add sound effects throughout the game: crowd cheering when a goal is scored, crowd groaning on a miss or save, a realistic ball-kick sound on each shot, goalkeeper dive sound, a stadium ambient crowd noise loop during gameplay, and a celebration sound on level completion.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-global-leaderboard-stored-on-the-backend-each-leaderboard-entry-stores-player-nickname-selected-striker-name-selected-goalkeeper-name-highest-level-reached-and-total-goals-scored-across-all-levels-display-a-leaderboard-screen-showing-the-top-20-players-worldwide-after-each-game-session-prompt-the-player-to-submit-their-score-with-a-nickname",
+      "title": "Implement a global leaderboard stored on the backend. Each leaderboard entry stores: player nickname, selected striker name, selected goalkeeper name, highest level reached, and total goals scored across all levels. Display a leaderboard screen showing the top 20 players worldwide. After each game session, prompt the player to submit their score with a nickname.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-design-and-apply-a-cohesive-visual-theme-a-premium-dark-stadium-aesthetic-with-bright-green-pitch-floodlights-vivid-player-kit-colors-messi-in-argentina-light-blue-white-ronaldo-in-portugal-red-courtois-in-yellow-orange-keeper-kit-neuer-in-red-black-keeper-kit-use-bold-high-contrast-ui-typography-reminiscent-of-sports-broadcast-graphics-apply-this-consistently-across-selection-screens-gameplay-hud-and-leaderboard",
+      "title": "Design and apply a cohesive visual theme: a premium dark stadium aesthetic with bright green pitch, floodlights, vivid player kit colors (Messi in Argentina light blue/white, Ronaldo in Portugal red, Courtois in yellow/orange keeper kit, Neuer in red/black keeper kit). Use bold, high-contrast UI typography reminiscent of sports broadcast graphics. Apply this consistently across selection screens, gameplay HUD, and leaderboard.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Character selection screen: pick striker (Messi or Ronaldo) and goalkeeper (Courtois or Manuel Neuer) with illustrated cards",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Realistic 3D visuals with animated player bodies, name labels above characters, and detailed goalkeeper animations",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Penalty Shooters 2-style shooting mechanic: hold to charge power/direction arrow that moves up and down",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Alternating shoot/save gameplay: 10 rounds per level (player shoots then opponent shoots, repeated 5 times)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Large number of progressive levels (hundreds/infinite progression)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Global leaderboard to compete worldwide",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Crowd/audience visuals and realistic sound effects (crowd cheers, kick sounds, etc.)",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "3d",
+  "projectName": "Penalty Shootout",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}
